@@ -1,0 +1,97 @@
+<div class="container mx-auto py-16 px-4">
+  <div class="text-center">
+    <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4 font-serif">Our Menu</h2>
+    <p class="text-gray-600 mb-10 max-w-2xl mx-auto">Freshly prepared with the finest ingredients. Explore our selection of food and drinks.</p>
+  </div>
+
+  <!-- Filter Buttons -->
+  <div class="flex justify-center space-x-2 md:space-x-4 mb-12">
+    <button
+      (click)="setCategory('all')"
+      class="px-4 py-2 text-sm md:text-base font-semibold rounded-full transition-colors duration-300"
+      [class.bg-[#c0282c]]="activeCategory() === 'all'"
+      [class.text-white]="activeCategory() === 'all'"
+      [class.bg-white]="activeCategory() !== 'all'"
+      [class.text-gray-700]="activeCategory() !== 'all'"
+      [class.hover:bg-gray-200]="activeCategory() !== 'all'">
+      All Items
+    </button>
+    <button
+      (click)="setCategory('beverages')"
+      class="px-4 py-2 text-sm md:text-base font-semibold rounded-full transition-colors duration-300"
+      [class.bg-[#c0282c]]="activeCategory() === 'beverages'"
+      [class.text-white]="activeCategory() === 'beverages'"
+      [class.bg-white]="activeCategory() !== 'beverages'"
+      [class.text-gray-700]="activeCategory() !== 'beverages'"
+      [class.hover:bg-gray-200]="activeCategory() !== 'beverages'">
+      Beverages
+    </button>
+    <button
+      (click)="setCategory('food')"
+      class="px-4 py-2 text-sm md:text-base font-semibold rounded-full transition-colors duration-300"
+      [class.bg-[#c0282c]]="activeCategory() === 'food'"
+      [class.text-white]="activeCategory() === 'food'"
+      [class.bg-white]="activeCategory() !== 'food'"
+      [class.text-gray-700]="activeCategory() !== 'food'"
+      [class.hover:bg-gray-200]="activeCategory() !== 'food'">
+      Food
+    </button>
+  </div>
+
+  <div class="bg-white p-6 md:p-10 rounded-lg shadow-lg">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-8">
+      
+      @if (activeCategory() === 'all' || activeCategory() === 'beverages') {
+        <div class="menu-category">
+          <h3 class="text-3xl font-semibold text-[#c0282c] mb-6 flex items-center font-serif">
+            <span class="text-3xl mr-4">🧋</span> Beverages
+          </h3>
+          <ul class="space-y-5">
+            @for(item of beverageItems; track item.name) {
+              <li class="menu-item animate-fade-in">
+                <div class="flex justify-between items-baseline">
+                  <h4 class="text-lg font-semibold text-gray-800">{{ item.name }}</h4>
+                  <span class="flex-grow border-b border-dashed border-gray-300 mx-3"></span>
+                  <span class="font-bold text-gray-800">QAR {{ item.price }}</span>
+                </div>
+                <p class="text-gray-600 text-sm mt-1">{{ item.description }}</p>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+
+      @if (activeCategory() === 'all' || activeCategory() === 'food') {
+        <div class="menu-category">
+          <h3 class="text-3xl font-semibold text-[#c0282c] mb-6 flex items-center font-serif">
+            <span class="text-3xl mr-4">🍽️</span> Food
+          </h3>
+          <ul class="space-y-5">
+            @for(item of foodItems; track item.name) {
+              <li class="menu-item animate-fade-in">
+                <div class="flex justify-between items-baseline">
+                  <h4 class="text-lg font-semibold text-gray-800">{{ item.name }}</h4>
+                  <span class="flex-grow border-b border-dashed border-gray-300 mx-3"></span>
+                  <span class="font-bold text-gray-800">QAR {{ item.price }}</span>
+                </div>
+                <p class="text-gray-600 text-sm mt-1">{{ item.description }}</p>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+<style>
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out forwards;
+  }
+  .menu-item {
+    animation-delay: calc(0.1s * var(--animation-order, 1));
+  }
+</style>
